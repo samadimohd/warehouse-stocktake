@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>جرد المستودع بالصور</title>
+<meta name="claude:search" content="Phone app for warehouse keepers, in Arabic or English with a language button. Scan a material barcode with the camera, see its code and name, photograph the item, enter the quantity, then export an Excel sheet with pictures. Blue and orange. Also: inventory scanner, stock count, photo catalogue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1746a2">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head><body>
+<header><div class="top"><h1>جرد المستودع</h1><div class="acts"><button id="langBtn" class="ghost" lang="en">English</button><button id="openSet" class="ghost">الإعدادات</button></div></div>
+<div class="whline"><bdi id="whName"></bdi><span id="mode"></span></div></header>
+<p id="msg" role="status" hidden></p>
+<nav><button id="tabScan" class="on">تسجيل مادة</button><button id="tabList">المواد (<span id="cnt">0</span>)</button></nav>
+<main>
+<section id="pScan">
+  <div id="steps"><button id="s1" type="button"><b>1</b>الباركود</button><button id="s2" type="button"><b>2</b>صورة المادة</button><button id="s3" type="button"><b>3</b>العدد</button></div>
+  <div id="cam" class="cam">
+    <video id="vid" playsinline muted hidden></video>
+    <div id="frame" hidden></div>
+    <img id="shot" alt="صورة المادة" hidden>
+    <div id="idle"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M4 20V4h18M98 4h18v16M116 50v16H98M22 66H4V50" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M24 16v38M31 16v38M41 16v38M47 16v38M58 16v38M64 16v38M75 16v38M85 16v38M95 16v38" stroke="currentColor" stroke-width="4"/></svg><p id="idleTxt">وجّه الكاميرا على باركود المادة</p></div>
+    <button id="torch" class="ghost" hidden>الفلاش</button>
+  </div>
+  <p id="hint" class="sub"></p>
+
+  <div id="stepScan">
+    <button id="bScan" class="big o">مسح الباركود</button>
+    <label class="btn g">قراءة الباركود من صورة<input id="fCode" type="file" accept="image/*" capture="environment"></label>
+    <form id="manual"><label for="iCode">أو اكتب الكود يدويًا</label><div class="row"><input id="iCode" autocomplete="off" dir="ltr"><button class="g">متابعة</button></div></form>
+    <p class="sub">بعد قراءة الباركود أو كتابة الكود، تفتح لك خانة التصوير والعدد.</p>
+  </div>
+
+  <form id="stepItem" hidden>
+    <div class="code"><span>الكود</span><b id="oCode" dir="ltr"></b></div>
+    <p id="known" class="sub"></p>
+    <label for="iName">اسم المادة</label><input id="iName" autocomplete="off" dir="auto">
+    <label>صورة المادة</label>
+    <button type="button" id="bShot" class="big o"></button>
+    <label class="btn g" id="lPhoto"><span id="tPhoto">صوّر بكاميرا الجوال</span><input id="fPhoto" type="file" accept="image/*" capture="environment"></label>
+    <label for="iQty">العدد الموجود</label>
+    <div class="row qty"><button type="button" id="minus" class="g" aria-label="نقص واحد">−</button><input id="iQty" inputmode="decimal" autocomplete="off" dir="ltr"><button type="button" id="plus" class="g" aria-label="زيادة واحد">+</button></div>
+    <button id="bSave" class="big">حفظ والمادة التالية</button>
+    <button type="button" id="bCancel" class="ghost">رجوع بدون حفظ التعديل</button>
+  </form>
+</section>
+<section id="pList">
+  <button id="bExport" class="big">تصدير Excel مع الصور</button>
+  <input id="iFind" type="search" placeholder="ابحث بالاسم أو الكود" aria-label="ابحث بالاسم أو الكود">
+  <div id="list"></div>
+  <button id="bMore" class="g" hidden>عرض المزيد</button>
+</section>
+</main>
+
+<dialog id="dSet"><h2>الإعدادات</h2>
+  <label for="iWh">اسم المستودع</label><input id="iWh" list="whs" autocomplete="off"><datalist id="whs"></datalist>
+  <p class="sub">كل مستودع له قائمته وملفه.</p>
+  <h3>ملف المواد من أونكس</h3>
+  <p class="sub" id="catInfo"></p>
+  <label class="btn g">اختيار ملف Excel أو CSV<input id="fCat" type="file" accept=".xlsx,.xls,.csv"></label>
+  <div id="map" hidden>
+    <label for="mCode">عمود الكود</label><select id="mCode"></select>
+    <label for="mName">عمود الاسم</label><select id="mName"></select>
+    <label for="mBar">عمود الباركود، إذا كان رقمه غير الكود</label><select id="mBar"></select>
+    <p class="sub" id="mEx"></p><button id="mOk" class="o">اعتماد الملف</button></div>
+  <button id="dSetX" class="big">تم</button></dialog>
+<dialog id="dAsk"><h2 id="askT"></h2><p id="askP"></p><div id="askB" class="btns"></div></dialog>
+<script src="vendor/zxing.min.js"></script>
+<script src="i18n.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body></html>
