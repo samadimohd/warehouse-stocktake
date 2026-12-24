@@ -121,14 +121,16 @@ async function idOf(code) {
 const find = t => catalog.get(key(t)) || catalog.get(key(t).replace(/^0+/, ''));
 async function openCode(text) {
   if (!store) return say('لحظة، القائمة لسه تفتح.');
-  let hit = find(text), name = '', code = clean(text);
-  if (!hit) { // A label can carry "code|name" in one symbol.
+  let hit = find(text), name = '', code = clean(text), label = code;
+  if (!hit) { // A label can carry the code and the name in one symbol.
     const p = String(text).split(/[|;\t\r\n]+/).map(clean).filter(Boolean);
-    if (p.length > 1) { code = p[0]; name = p[1]; hit = find(code); }
+    const dash = code.match(/^(\S+)\s+[-–]\s+(.*\p{L}.*)$/u); // "code - name", as on printed QR stickers
+    if (p.length > 1) { code = p[0]; name = p[1]; } else if (dash) [, code, name] = dash;
+    if (name) { label = code; hit = find(code); }
   }
   if (hit) [code, name] = hit;
   const id = await idOf(code), old = items.find(i => i.id === id);
-  edit(old || { id, wh, code, barcode: clean(text), name, qty: null, photo: '', at: 0 }, !!old, !!hit);
+  edit(old || { id, wh, code, barcode: label, name, qty: null, photo: '', at: 0 }, !!old, !!hit);
 }
 function edit(it, old, hit) {
   scanning = false; cur = { ...it }; tab('Scan');

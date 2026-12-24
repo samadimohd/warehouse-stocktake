@@ -1,5 +1,5 @@
 // Keeps the app working without a connection. Network first, so a new version arrives when online.
-const NAME = 'stocktake-1';
+const NAME = 'stocktake-2';
 const FILES = ['./', 'style.css', 'i18n.js', 'store.js', 'app.js', 'vendor/zxing.min.js', 'vendor/exceljs.min.js', 'vendor/xlsx.min.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('stocktake-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
